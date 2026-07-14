@@ -1,0 +1,102 @@
+<%
+  /* Static step panels. Field values are hydrated client-side from
+     window.__RESUME__ by /js/editor.js, so inputs are left empty here. */
+%>
+<!-- PERSONAL -->
+<div class="panel" id="panel-personal">
+  <div class="ph"><div><div class="pt">Personal Info</div>
+    <div class="ps">Name, role and contact details in the header</div></div></div>
+  <div class="fr">
+    <div class="fg"><label>Full Name</label><input id="p-name" placeholder="e.g. SAMIR AJMERI"/></div>
+    <div class="fg"><label>Role Pill Text</label><input id="p-role" placeholder="e.g. SOFTWARE ENGINEER · 6+ YRS EXP"/></div>
+  </div>
+  <div class="fr">
+    <div class="fg"><label>Email</label><input id="p-email" placeholder="name@example.com"/></div>
+    <div class="fg"><label>Phone</label><input id="p-phone" placeholder="+91 …"/></div>
+  </div>
+  <div class="fr">
+    <div class="fg"><label>LinkedIn</label><input id="p-linkedin" placeholder="linkedin.com/in/…"/></div>
+    <div class="fg"><label>Location</label><input id="p-location" placeholder="City, Country"/></div>
+  </div>
+</div>
+
+<!-- KEYWORDS -->
+<div class="panel" id="panel-keywords">
+  <div class="ph"><div><div class="pt">Keywords Bar</div>
+    <div class="ps">Tech pills centered in the dark header strip — click × to remove</div></div></div>
+  <label>Keywords (click to remove)</label>
+  <div class="kwg" id="kwg"></div>
+  <div class="kar">
+    <input id="kwi" placeholder="Add keyword e.g. Docker"/>
+    <button class="btn btn-green btn-sm" id="kw-add" type="button">+ Add</button>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="panel" id="panel-summary">
+  <div class="ph"><div><div class="pt">Professional Summary</div>
+    <div class="ps">Rich text — use bold, italic, lists and links</div></div></div>
+  <div class="fg"><label>Summary</label>
+    <div class="q-editor" id="q-summary"></div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="panel" id="panel-experience">
+  <div class="ph">
+    <div><div class="pt">Work Experience</div><div class="ps">Employment history in reverse chronological order</div></div>
+    <button class="btn btn-green btn-sm" id="job-add" type="button">+ Add Role</button>
+  </div>
+  <div id="jobs"></div>
+</div>
+
+<!-- PROJECTS -->
+<div class="panel" id="panel-projects">
+  <div class="ph">
+    <div><div class="pt">Projects</div><div class="ps">Professional projects at the bottom of the main column</div></div>
+    <button class="btn btn-green btn-sm" id="proj-add" type="button">+ Add Project</button>
+  </div>
+  <div id="projs"></div>
+</div>
+
+<!-- SKILLS -->
+<div class="panel" id="panel-skills">
+  <div class="ph">
+    <div><div class="pt">Technical Skills</div><div class="ps">Label + comma-separated values per group</div></div>
+    <button class="btn btn-green btn-sm" id="skill-add" type="button">+ Add Group</button>
+  </div>
+  <div id="skillsc"></div>
+</div>
+
+<!-- EDUCATION -->
+<div class="panel" id="panel-education">
+  <div class="ph"><div><div class="pt">Education</div></div></div>
+  <div class="card">
+    <div class="fr">
+      <div class="fg"><label>Degree &amp; University</label><input id="edu-deg" placeholder="e.g. BCA — Saurashtra University"/></div>
+      <div class="fg"><label>Location &amp; Years</label><input id="edu-loc" placeholder="e.g. Rajkot | 2015–2018"/></div>
+    </div>
+    <div class="fg"><label>GPA</label><input id="edu-gpa" placeholder="e.g. GPA: 6.25 / 10"/></div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="panel" id="panel-certifications">
+  <div class="ph"><div><div class="pt">Certifications</div></div></div>
+  <div class="card">
+    <div class="fg"><label>Certification Name</label><input id="cert-name" placeholder="e.g. PHP Developer Certification"/></div>
+    <div class="fr">
+      <div class="fg"><label>Organisation</label><input id="cert-org" placeholder="e.g. Tops Technology"/></div>
+      <div class="fg"><label>Date</label><input id="cert-date" placeholder="e.g. Jul 2018 – Jan 2019"/></div>
+    </div>
+  </div>
+</div>
+
+<!-- PREFERENCES -->
+<div class="panel" id="panel-preferences">
+  <div class="ph">
+    <div><div class="pt">Work Preferences</div><div class="ps">Short lines at the bottom of the sidebar</div></div>
+    <button class="btn btn-green btn-sm" id="pref-add" type="button">+ Add Line</button>
+  </div>
+  <div id="prefsc"></div>
+</div>

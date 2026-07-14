@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { title }) %>
+</head>
+<body>
+
+<%- include('partials/topbar', { mode: 'list', context: 'My Resumes' }) %>
+
+<div class="list-wrap">
+  <div class="list-head">
+    <div>
+      <div class="pt">My Resumes</div>
+      <div class="ps">Saved resumes are stored in the database</div>
+    </div>
+    <a class="btn btn-green" href="/resumes/new">+ New Resume</a>
+  </div>
+
+  <% if (resumes.length === 0) { %>
+    <div class="empty">
+      <div class="big">📄</div>
+      <p>No resumes yet. Create your first one to get started.</p>
+      <a class="btn btn-green" href="/resumes/new">+ New Resume</a>
+    </div>
+  <% } else { %>
+    <div class="rgrid">
+      <% resumes.forEach(function (r) { %>
+        <div class="rcard">
+          <div class="rname"><%= r.name || 'Untitled Resume' %><% if (r.locked) { %> <span class="locktag">🔒 Default</span><% } %></div>
+          <div class="rrole"><%= r.role || '—' %></div>
+          <div class="rmeta">Updated <%= r.updatedAt ? new Date(r.updatedAt).toLocaleString() : '—' %></div>
+          <div class="ractions">
+            <a class="btn btn-green btn-sm" href="/resumes/<%= r._id %>/edit">✎ Edit</a>
+            <button class="btn btn-outline btn-sm" type="button" onclick="copyResume('<%= r._id %>', this)">⧉ Copy</button>
+            <a class="btn btn-warm btn-sm" href="/api/resumes/<%= r._id %>/pdf">⬇ Download</a>
+            <% if (!r.locked) { %>
+              <button class="btn btn-red btn-sm" type="button" onclick="deleteResume('<%= r._id %>')">🗑 Delete</button>
+            <% } %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<div class="sb" id="sb"><div class="spin" id="sp" style="display:none"></div><span id="sm"></span></div>
+
+<script src="/js/app.js"></script>
+<script src="/js/list.js"></script>
+</body>
+</html>

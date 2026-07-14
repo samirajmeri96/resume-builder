@@ -1,0 +1,21 @@
+<%
+  // params: mode ('list' | 'editor'), context (tag text)
+  const isEditor = mode === 'editor';
+%>
+<div class="topbar">
+  <div style="display:flex;align-items:center;">
+    <div class="logo">Resume<span onclick="location.href='/'">Builder</span></div>
+    <div class="tag" id="topbar-context"><%= context %></div>
+  </div>
+  <% if (isEditor) { %>
+    <div style="display:flex;gap:9px;align-items:center;">
+      <a class="btn btn-ghost" href="/">← Back to list</a>
+      <button class="btn btn-warm" id="btn-savegen" type="button">💾 Save &amp; Generate PDF</button>
+      <button class="btn btn-green" id="btn-save" type="button">✓ Save</button>
+    </div>
+  <% } else { %>
+    <div style="display:flex;gap:9px;align-items:center;">
+      <a class="btn btn-green" href="/resumes/new">+ New Resume</a>
+    </div>
+  <% } %>
+</div>

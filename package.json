@@ -1,0 +1,22 @@
+{
+  "name": "resume-builder-app",
+  "version": "1.0.0",
+  "description": "Multi-template resume/CV builder — Express + Puppeteer, Dockerized. Node port of the Flask/ReportLab original.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0",
+    "puppeteer-core": "^23.11.1",
+    "quill": "^2.0.3",
+    "sanitize-html": "^2.14.0",
+    "sortablejs": "^1.15.6"
+  }
+}

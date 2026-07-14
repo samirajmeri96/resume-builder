@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    image: resume-builder-node
+    container_name: resume-builder
+    ports:
+      - "5050:5050"
+    environment:
+      - PORT=5050
+      - MONGO_URL=mongodb://mongo:27017
+      - MONGO_DB=resume_builder
+    depends_on:
+      - mongo
+    restart: unless-stopped
+    # Chromium needs more shared memory than Docker's 64MB default.
+    shm_size: "1gb"
+    # Bind-mount the app source so code edits are live on `up --no-build`
+    # (no image rebuild needed). node_modules stays as the image's copy.
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./views:/app/views
+      - ./server.js:/app/server.js
+
+  mongo:
+    # MongoDB 8.0 — current stable major (long-term supported).
+    image: mongo:8.0
+    container_name: resume-builder-mongo
+    volumes:
+      # Bind-mount the data into the project at ./db (instead of a named volume).
+      - ./db:/data/db
+    restart: unless-stopped
