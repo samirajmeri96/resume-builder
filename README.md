@@ -87,8 +87,8 @@ docker compose version
 ### 2. Install Git and clone the project
 
 ```bash
-git clone https://github.com/samirajmeri96/resume-builder-app.git
-cd resume-builder-app
+git clone https://github.com/samirajmeri96/resume-builder.git
+cd resume-builder
 ```
 
 ### 3. First run — build the image once
@@ -99,16 +99,29 @@ The very first time on a new machine there is no image yet, so build it once:
 docker compose up --build -d
 ```
 
-This creates **two** containers — the Node app and MongoDB — and downloads
-Chromium into the app image. The first build takes a few minutes; later runs are
-instant.
+This creates **two** containers — `resume-builder` (Node app) and
+`resume-builder-mongo` (MongoDB 8.0) — and installs Chromium into the app image
+via apt. The first build takes a few minutes; later runs are instant.
 
-### 4. Open the app
+It also creates a **`./db`** folder in the project on first boot — that is
+MongoDB's data directory, bind-mounted into the Mongo container. It is
+git-ignored; don't commit it.
 
-Visit **<http://localhost:5050>**. A seeded default resume is already there so
-you can Edit / Copy / Download immediately.
+### 4. Verify it's up
 
-### 5. Everyday use — start without rebuilding
+```bash
+docker compose ps                 # both services should be "running"
+curl http://localhost:5050/health # -> {"ok":true}
+```
+
+If the app container is restarting, read the logs: `docker compose logs -f app`.
+
+### 5. Open the app
+
+Visit **<http://localhost:5050>**. On first boot the app connects to Mongo and
+seeds a locked default resume, so you can Edit / Copy / Download immediately.
+
+### 6. Everyday use — start without rebuilding
 
 After the image exists, **always start it without a rebuild** (faster, and it
 doesn't consume extra disk):
@@ -117,11 +130,16 @@ doesn't consume extra disk):
 docker compose up --no-build -d
 ```
 
+Rebuild only when `package.json` or the `Dockerfile` changes:
+
+```bash
+docker compose up --build -d
+```
+
 Stop it with:
 
 ```bash
-docker compose down          # keep data
-docker compose down -v       # (does not apply here — data lives in ./db, see below)
+docker compose down   # your resumes survive — data lives in ./db, not a volume
 ```
 
 ---
@@ -235,14 +253,37 @@ public/
 
 ## 🧑‍💻 Running without Docker (optional)
 
-If you prefer to run the app directly (you must provide Node 22+, Chromium, and a
-running MongoDB):
+Docker is the supported path. If you prefer to run the app directly, you must
+supply the three things the image normally provides: **Node 22+**, a **Chromium
+binary**, and a **running MongoDB**.
 
 ```bash
 npm install
-# point the app at your Mongo and Chromium:
-#   MONGO_URL, MONGO_DB, PUPPETEER_EXECUTABLE_PATH
+```
+
+There is no `.env` loader — the app reads `process.env` directly, so export the
+variables in your shell before `npm start`:
+
+| Variable | Needed? | Example |
+|---|---|---|
+| `MONGO_URL` | defaults to `mongodb://mongo:27017`, which only resolves inside Compose — **set it** | `mongodb://localhost:27017` |
+| `MONGO_DB` | optional | `resume_builder` |
+| `PUPPETEER_EXECUTABLE_PATH` | **required** — `puppeteer-core` bundles no browser | see below |
+| `PORT` | optional (default `5050`) | `5050` |
+
+```bash
+# macOS/Linux
+export MONGO_URL=mongodb://localhost:27017
+export PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium   # or the Chrome.app binary
 npm start
 ```
 
-Docker is the supported path; this is for advanced local development only.
+```powershell
+# Windows PowerShell
+$env:MONGO_URL = "mongodb://localhost:27017"
+$env:PUPPETEER_EXECUTABLE_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+npm start
+```
+
+`npm run dev` is the same as `npm start` — there is no watcher, so restart the
+process after server-side edits.
